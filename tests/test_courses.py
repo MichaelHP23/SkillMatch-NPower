@@ -97,3 +97,26 @@ def test_load_courses_rejects_skill_not_in_taxonomy(tmp_path):
     )
     with pytest.raises(ValueError, match="Underwater Basket Weaving"):
         load_courses(courses_csv)
+
+
+def test_timeline_picks_the_shorter_course_when_there_is_a_tie():
+    # two courses teach the same thing, the long one is first in the list on purpose
+    my_courses = [
+        {"course_id": "LONG", "name": "Long one", "weeks": 20, "prerequisites": set(),
+         "skills_taught": {"SQL"}},
+        {"course_id": "SHORT", "name": "Short one", "weeks": 5, "prerequisites": set(),
+         "skills_taught": {"SQL"}},
+    ]
+    steps, still_missing = build_timeline(set(), ["SQL"], my_courses)
+    assert len(steps) == 1
+    assert steps[0]["course_id"] == "SHORT"
+    assert steps[0]["end_week"] == 5
+    assert still_missing == []
+
+
+def test_split_list_with_empty_stuff():
+    assert split_list("") == []
+    assert split_list(None) == []
+    assert split_list(float("nan")) == []  # this is what pandas gives for a blank cell
+    assert split_list(" ; ;") == []
+    assert split_list("A+;;Excel;") == ["A+", "Excel"]

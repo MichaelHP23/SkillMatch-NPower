@@ -150,3 +150,14 @@ def test_to_safe_csv_neutralizes_spreadsheet_formulas():
     # Numbers and ordinary text are left alone.
     assert "-0.5" in lines[1]
     assert lines[1].endswith(",A+")
+
+
+def test_students_csv_with_only_a_header_row(tmp_path):
+    # no students at all, just the column names
+    students_csv = tmp_path / "students.csv"
+    students_csv.write_text("student_id,name,skills\n")
+    conn = build_database(students_csv, OPPORTUNITIES_CSV, tmp_path / "empty.db")
+    df = get_ranked_matches_df(conn)
+    conn.close()
+    # just checking the database part, the app side is tested in test_app.py
+    assert len(df) == 0

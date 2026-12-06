@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # get the code
+      - uses: actions/checkout@v4
+      # get python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install stuff
+        run: pip install -r requirements.txt
+      # if any test fails pytest exits with an error and the build fails
+      - name: run tests
+        run: python -m pytest

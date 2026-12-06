@@ -113,6 +113,9 @@ courses_df: pd.DataFrame | None = st.session_state.courses_df
 
 if ranked_df is None:
     st.info("Choose your data in the sidebar (or leave it blank for the sample data) and click **Run matching**.")
+elif ranked_df.empty:
+    # a CSV with only the header row gives no matches, and the code below needs at least one
+    st.warning("Nothing to match. Check that both the students and opportunities files have at least one row.")
 else:
     st.subheader("Best-fit opportunities, per student")
     student_options = ranked_df[["student_id", "student_name"]].drop_duplicates()

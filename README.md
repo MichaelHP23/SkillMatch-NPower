@@ -164,6 +164,10 @@ stuck, which I reviewed before keeping. The October 2026 hardening pass
 tests for those, and `PRIVACY.md`) was drafted with Claude Code and reviewed
 by me. The weekly journal in `docs/` notes where AI helped as it happened.
 
+The December 2026 testing pass (the GitHub Actions workflow, the new edge-case
+tests, the empty-CSV fix in `app.py`, and `docs/testing-plan.md`) was also
+drafted with Claude Code.
+
 Libraries: pandas, rapidfuzz, Streamlit (with Altair for the timeline
 chart), SQLite through Python's standard library, and pytest.
 

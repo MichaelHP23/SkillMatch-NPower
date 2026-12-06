@@ -32,3 +32,20 @@ def test_rank_opportunities_orders_best_fit_first():
     assert [r.opportunity_id for r in ranked] == ["O002", "O001", "O003"]
     assert ranked[0].score == 1.0
     assert ranked[-1].score == 0.0
+
+
+def test_tied_opportunities_stay_in_the_order_they_came_in():
+    # both of these are 1 out of 2 so its a tie
+    student_tags = {"CompTIA A+"}
+    opportunities = {
+        "O002": {"CompTIA A+", "SQL"},
+        "O001": {"CompTIA A+", "Tableau"},
+    }
+
+    ranked = rank_opportunities_for_student("S001", student_tags, opportunities)
+
+    assert ranked[0].score == 0.5
+    assert ranked[1].score == 0.5
+    # O002 was first in the dictionary so it should still be first (not sorted by id)
+    assert ranked[0].opportunity_id == "O002"
+    assert ranked[1].opportunity_id == "O001"

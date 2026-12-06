@@ -22,3 +22,14 @@ def test_exam_is_robert_sized_and_answers_are_valid():
     assert 20 <= len(EXAM) <= 30
     for question in EXAM:
         assert 0 <= question["correct_choice_index"] < len(question["choices"])
+
+
+def test_score_quiz_counts_missing_answers_as_wrong():
+    questions = [
+        {"question": "Q1", "choices": ["a", "b"], "correct_choice_index": 0},
+        {"question": "Q2", "choices": ["a", "b"], "correct_choice_index": 0},
+    ]
+    # no answers at all
+    assert score_quiz(questions, []) == 0.0
+    # only answered the first one
+    assert score_quiz(questions, [0]) == 0.5
